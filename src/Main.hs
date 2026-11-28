@@ -43,7 +43,7 @@ executarDemonstracao :: Maybe FilePath -> IO ()
 executarDemonstracao destino = do
     let fsm = maquinaVendasFSM
     unless (validarFSM fsm) $
-        die (unlines ("FSM inválida" : errosFSM fsm))
+        die (unlines ("FSM invalida" : errosFSM fsm))
 
     let relatorio = formatarRelatorio fsm
     putStr relatorio
@@ -51,17 +51,17 @@ executarDemonstracao destino = do
         resultado <- tryIOError $ withFile caminho WriteMode $ \arquivo -> do
             hSetEncoding arquivo utf8
             hPutStr arquivo relatorio
-        either (die . ("Falha ao gravar o relatório\n" ++) . show) pure resultado
+        either (die . ("Falha ao gravar o relatorio\n" ++) . show) pure resultado
 
 formatarRelatorio :: FSM -> String
 formatarRelatorio fsm = unlines $
-    [ "Teste Baseado em Modelos — Máquina de Vendas"
+    [ "Teste Baseado em Modelos - Maquina de Vendas"
     , ""
     , "Modelo FSM validado"
     , "Estado inicial = " ++ show (estadoInicialFSM fsm)
     , "Estados = " ++ intercalate ", " (map show (estadosFSM fsm))
     , "Eventos = " ++ intercalate ", " (map show (eventosFSM fsm))
-    , "Transições"
+    , "Transicoes"
     ] ++ map ("  " ++) (lines (formatarTabelaModelo fsm))
       ++ concatMap (formatarSuite fsm) (suites fsm)
 
@@ -83,7 +83,7 @@ formatarSuite :: FSM -> (String, [CasoDeTeste]) -> [String]
 formatarSuite fsm (nome, casos) =
     [ ""
     , nome ++ " (" ++ show (length casos) ++ " casos)"
-    , printf "  Cobertura no modelo | estados %.1f%% | transições %.1f%%"
+    , printf "  Cobertura no modelo | estados %.1f%% | transicoes %.1f%%"
         (coberturaEstados fsm casos) (coberturaTransicoes fsm casos)
     ] ++ map formatarResumo resultadosPorSUT
       ++ concat (zipWith formatarCaso casos resultadosPorCaso)
@@ -117,7 +117,7 @@ formatarCaso caso resultados =
             ++ " | obtido = " ++ formatarEstado (estadoObtidoResultado resultado)
 
 formatarEstado :: Maybe Estado -> String
-formatarEstado = maybe "Rejeição" show
+formatarEstado = maybe "Rejeicao" show
 
 situacao :: ResultadoExecucao -> String
 situacao resultado
