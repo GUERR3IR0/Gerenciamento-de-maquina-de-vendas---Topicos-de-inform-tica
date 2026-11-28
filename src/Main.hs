@@ -8,7 +8,7 @@ import Model (formatarTabelaModelo, maquinaVendasFSM)
 import SUT (executarSUTComDefeito, executarSUTCorreto, executarSUTDefeitoEstoque)
 import System.Environment (getArgs)
 import System.Exit (die)
-import System.IO (IOMode(WriteMode), hPutStr, hSetEncoding, utf8, withFile)
+import System.IO (IOMode(WriteMode), hPutStr, hSetEncoding, stdout, utf8, withFile)
 import System.IO.Error (tryIOError)
 import Text.Printf (printf)
 import Types
@@ -28,6 +28,7 @@ import Verifier
 
 main :: IO ()
 main = do
+    hSetEncoding stdout utf8
     argumentos <- getArgs
     case argumentos of
         [] -> executarDemonstracao Nothing
