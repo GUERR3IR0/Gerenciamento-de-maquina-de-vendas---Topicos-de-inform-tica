@@ -44,7 +44,6 @@ executarSequenciaComRastro fsm eventos =
                 percorrer destino restantes
                     (PassoExecucao estado evento (Just destino) : passos)
 
--- Mantem a busca em largura com dependencia apenas da biblioteca base.
 estadosAlcancaveis :: FSM -> [Estado]
 estadosAlcancaveis fsm =
     bfs (Seq.singleton (estadoInicialFSM fsm)) [estadoInicialFSM fsm]
